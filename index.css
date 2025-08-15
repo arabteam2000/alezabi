@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@200;300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables للألوان التراثية المصرية */
+:root {
+  --egyptian-gold: #FFD700;
+  --egyptian-blue: #003366;
+  --egyptian-red: #CC0000;
+  --egyptian-green: #228B22;
+  --egyptian-black: #2C2C2C;
+  --egyptian-white: #FEFEFE;
+  --egyptian-sand: #F4E4BC;
+  --egyptian-copper: #B87333;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', 'Amiri', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-arabic {
+    font-family: 'Cairo', 'Amiri', sans-serif;
+  }
+  
+  .font-kufic {
+    font-family: 'Amiri', serif;
+    font-weight: 700;
+  }
+  
+  .text-gradient-gold {
+    background: linear-gradient(135deg, var(--egyptian-gold), var(--egyptian-copper));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .bg-egyptian-pattern {
+    background-image: 
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 215, 0, 0.05) 2px,
+        rgba(255, 215, 0, 0.05) 4px
+      );
+  }
+  
+  .shadow-egyptian {
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.15), 0 4px 10px rgba(0, 51, 102, 0.1);
+  }
+  
+  .border-egyptian {
+    border: 2px solid;
+    border-image: linear-gradient(45deg, var(--egyptian-gold), var(--egyptian-blue)) 1;
+  }
+  
+  .hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .hover-scale:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(255, 215, 0, 0.2);
+  }
+}
+
+/* تصميمات خاصة للعناصر التراثية */
+.egyptian-card {
+  @apply bg-white rounded-lg shadow-egyptian border border-yellow-200 overflow-hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #fefcf7 100%);
+}
+
+.egyptian-button {
+  @apply bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105;
+}
+
+.egyptian-button-secondary {
+  @apply bg-gradient-to-r from-blue-900 to-blue-800 hover:from-blue-800 hover:to-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-all duration-300;
+}
+
+/* أنماط للنصوص */
+.text-egyptian-heading {
+  @apply text-blue-900 font-kufic text-2xl lg:text-3xl;
+}
+
+.text-egyptian-subheading {
+  @apply text-yellow-700 font-semibold text-lg lg:text-xl;
+}
+
+.text-egyptian-body {
+  @apply text-gray-700 leading-relaxed;
+}
+
+/* تأثيرات الحركة */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* أنماط الشبكة والتخطيط */
+.container-egyptian {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* تحسينات للأجهزة المحمولة */
+@media (max-width: 768px) {
+  .text-egyptian-heading {
+    @apply text-xl;
+  }
+  
+  .egyptian-button {
+    @apply py-2 px-4 text-sm;
+  }
+}
